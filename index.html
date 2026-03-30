@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chicago's Best Barbershop | Logan Square, Chicago</title>
+  <meta name="description" content="Chicago's Best Barbershop in Logan Square. Haircuts, fades, blowouts, designs, and hot steam shaves. Walk-ins welcome. Call (773) 227-1314."/>
+  <meta name="keywords" content="barbershop Chicago, Logan Square barber, haircut Chicago, fade Chicago, beard trim Chicago, best barbershop Chicago"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --cream: #f5f0e8;
+      --gold: #c9a84c;
+      --gold-light: #e8c96a;
+      --red: #b03a2e;
+      --white: #fafaf7;
+      --gray: #888;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'DM Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.3;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 3rem;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--black);
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(201,168,76,0.04) 60px),
+        repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(201,168,76,0.04) 60px);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 9rem);
+      font-weight: 900;
+      line-height: 0.9;
+      color: var(--white);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s forwards;
+    }
+
+    .hero-title .highlight { color: var(--gold); display: block; }
+
+    .hero-sub {
+      margin-top: 2.2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.6s forwards;
+      color: var(--gray);
+      text-transform: uppercase;
+    }
+
+    .hero-cta-group {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 1rem 2.4rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(245,240,232,0.3);
+      padding: 1rem 2.4rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* barber pole stripes */
+    .pole {
+      position: absolute;
+      width: 6px;
+      height: 200px;
+      background: repeating-linear-gradient(
+        180deg,
+        var(--red) 0px, var(--red) 14px,
+        var(--white) 14px, var(--white) 28px,
+        #1a4f8a 28px, #1a4f8a 42px
+      );
+      border-radius: 3px;
+      opacity: 0.15;
+    }
+    .pole-left  { left: 6%; top: 20%; transform: rotate(-5deg); }
+    .pole-right { right: 8%; top: 35%; transform: rotate(5deg); height: 140px; }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--gold);
+      padding: 0.8rem 0;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 18s linear infinite;
+      color: var(--black);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .marquee-sep { margin: 0 2rem; opacity: 0.5; }
+
+    /* ── SECTIONS SHARED ── */
+    section { position: relative; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+    .section-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--white);
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 8rem 0;
+      background: var(--black);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-image-box {
+      position: relative;
+    }
+
+    .about-image-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background:
+        linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-image-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 30px,
+        rgba(201,168,76,0.03) 30px,
+        rgba(201,168,76,0.03) 31px
+      );
+    }
+
+    .since-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      width: 100px;
+      height: 100px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--black);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .since-badge .year { font-size: 1.4rem; font-weight: 900; line-height: 1; }
+    .since-badge .est  { font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase; }
+
+    .about-text p {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: rgba(245,240,232,0.7);
+      margin-top: 1.6rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .stat-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 0.3rem;
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      padding: 8rem 0;
+      background: #0d0d0d;
+    }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .service-card {
+      background: #0d0d0d;
+      padding: 2.5rem 2rem;
+      transition: background 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover { background: #111; }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-icon { font-size: 1.8rem; margin-bottom: 1.2rem; }
+
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .service-desc {
+      font-size: 0.72rem;
+      line-height: 1.7;
+      color: var(--gray);
+    }
+
+    .service-price {
+      margin-top: 1.2rem;
+      font-size: 1.2rem;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    /* ── REVIEWS ── */
+    .reviews {
+      padding: 8rem 0;
+      background: var(--black);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .review-card {
+      border: 1px solid rgba(201,168,76,0.12);
+      padding: 2rem;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+
+    .review-card:hover { border-color: rgba(201,168,76,0.35); }
+
+    .review-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+
+    .review-text {
+      font-size: 0.78rem;
+      line-height: 1.85;
+      color: rgba(245,240,232,0.65);
+      font-style: italic;
+    }
+
+    .review-author {
+      margin-top: 1.5rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .review-source {
+      font-size: 0.6rem;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── HOURS ── */
+    .hours-section {
+      padding: 6rem 0;
+      background: #0d0d0d;
+    }
+
+    .hours-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .hours-table { margin-top: 2.5rem; }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      font-size: 0.78rem;
+    }
+
+    .hours-row .day { color: var(--gray); letter-spacing: 0.1em; }
+    .hours-row .time { color: var(--cream); }
+    .hours-row .closed { color: var(--red); }
+    .hours-row.today .day { color: var(--gold); font-weight: 500; }
+    .hours-row.today .time { color: var(--gold); }
+
+    .contact-info { margin-top: 2.5rem; }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .contact-icon { font-size: 1.1rem; margin-top: 0.1rem; }
+    .contact-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); }
+    .contact-value { font-size: 0.88rem; color: var(--cream); margin-top: 0.2rem; }
+    .contact-value a { color: inherit; text-decoration: none; }
+    .contact-value a:hover { color: var(--gold); }
+
+    /* ── BOOKING ── */
+    .booking {
+      padding: 8rem 0;
+      background: var(--gold);
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .booking::before {
+      content: 'BOOK';
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: 22vw;
+      font-weight: 900;
+      color: rgba(0,0,0,0.07);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .booking .section-label { color: rgba(0,0,0,0.5); }
+
+    .booking .section-title {
+      color: var(--black);
+      margin: 0.5rem 0 1.5rem;
+      font-size: clamp(2rem, 6vw, 4.5rem);
+    }
+
+    .booking p {
+      font-size: 0.82rem;
+      color: rgba(0,0,0,0.6);
+      letter-spacing: 0.08em;
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .booking-form {
+      background: rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.12);
+      padding: 2.5rem;
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(0,0,0,0.55); margin-bottom: 0.4rem; }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.18);
+      color: var(--black);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      padding: 0.75rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(0,0,0,0.35); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: rgba(0,0,0,0.5); }
+
+    .form-group select { cursor: pointer; }
+    .form-group textarea { resize: none; height: 80px; }
+
+    .form-btn {
+      width: 100%;
+      background: var(--black);
+      color: var(--gold);
+      border: none;
+      padding: 1rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-top: 0.5rem;
+    }
+    .form-btn:hover { opacity: 0.8; }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      color: var(--black);
+      font-size: 0.82rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505;
+      padding: 3rem 0;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .footer-copy {
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      color: var(--gray);
+    }
+
+    .footer-phone a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+
+      .about-grid, .hours-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .since-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Chicago's Best</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="pole pole-left"></div>
+  <div class="pole pole-right"></div>
+  <div style="position:relative; z-index:1;">
+    <p class="hero-eyebrow">Est. in Logan Square · Chicago, IL</p>
+    <h1 class="hero-title">
+      Chicago's
+      <span class="highlight">Best.</span>
+    </h1>
+    <p class="hero-sub">Haircuts · Fades · Blowouts · Designs · Steam Shaves</p>
+    <div class="hero-cta-group">
+      <a href="#book" class="btn-primary">Book an Appointment</a>
+      <a href="tel:7732271314" class="btn-secondary">Call (773) 227-1314</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    Walk-ins Welcome <span class="marquee-sep">✦</span>
+    Haircuts from $15 <span class="marquee-sep">✦</span>
+    Logan Square, Chicago <span class="marquee-sep">✦</span>
+    4.9 Stars · 500+ Reviews <span class="marquee-sep">✦</span>
+    Hot Steam Shaves <span class="marquee-sep">✦</span>
+    Fades · Blowouts · Designs <span class="marquee-sep">✦</span>
+    Walk-ins Welcome <span class="marquee-sep">✦</span>
+    Haircuts from $15 <span class="marquee-sep">✦</span>
+    Logan Square, Chicago <span class="marquee-sep">✦</span>
+    4.9 Stars · 500+ Reviews <span class="marquee-sep">✦</span>
+    Hot Steam Shaves <span class="marquee-sep">✦</span>
+    Fades · Blowouts · Designs <span class="marquee-sep">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-box">
+        <div class="about-image-placeholder">
+          <span style="font-size:5rem; opacity:0.15;">✂</span>
+        </div>
+        <div class="since-badge">
+          <span class="est">Est.</span>
+          <span class="year">2010</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">The Best Hair&shy;cut of Your Life</h2>
+        <p>Located in the heart of Logan Square and Humboldt Park, Chicago's Best Barbershop has been delivering precision cuts, clean fades, and old-school craftsmanship to Chicago's north side for years.</p>
+        <p>We specialize in all types of men's haircuts and hair braiding — from classic tapers to intricate designs. Every client walks out looking and feeling like the best version of themselves.</p>
+        <p>Walk-ins are always welcome. Come feel the difference.</p>
+        <div class="about-stats">
+          <div>
+            <div class="stat-num">500+</div>
+            <div class="stat-label">5-Star Reviews</div>
+          </div>
+          <div>
+            <div class="stat-num">4.9</div>
+            <div class="stat-label">Avg Rating</div>
+          </div>
+          <div>
+            <div class="stat-num">$15</div>
+            <div class="stat-label">Starting Price</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <p class="section-label">What We Offer</p>
+        <h2 class="section-title">Our Services</h2>
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">✂</div>
+        <div class="service-name">Classic Haircut</div>
+        <div class="service-desc">Scissors or clippers. Precise, clean, and tailored to your style. Includes a neck shave to finish.</div>
+        <div class="service-price">From $15</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">〰</div>
+        <div class="service-name">Fade</div>
+        <div class="service-desc">Low, mid, or high fade. Skin tight to blended — our barbers have the technique down cold.</div>
+        <div class="service-price">From $20</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💨</div>
+        <div class="service-name">Blowout</div>
+        <div class="service-desc">A full blowout style for thick and wavy hair. Gives incredible volume and shape that lasts.</div>
+        <div class="service-price">From $25</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">★</div>
+        <div class="service-name">Hair Designs</div>
+        <div class="service-desc">Lines, patterns, logos — custom art cut into your hair. Intricate work welcome.</div>
+        <div class="service-price">From $25</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔥</div>
+        <div class="service-name">Hot Steam Shave</div>
+        <div class="service-desc">The full barbershop experience. Hot towel, steam, straight razor. Old school at its finest.</div>
+        <div class="service-price">$25</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪢</div>
+        <div class="service-name">Hair Braiding</div>
+        <div class="service-desc">Box braids, cornrows, and more. Skilled braiders serving all hair types and textures.</div>
+        <div class="service-price">Call for pricing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <p class="section-label">What Clients Say</p>
+    <h2 class="section-title">4.9 Stars · 500+ Reviews</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"If you're in Chicago and need a clean, sharp cut, go see Omar. He pays attention to every detail. Listens, and whether you speak Spanish or English, he gets exactly what you want every single time."</p>
+        <div class="review-author">— Verified Client</div>
+        <div class="review-source">via Booksy</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Haircut is only $15 and the barbers do great work. Walk-in friendly and the atmosphere is chill. Best deal in Logan Square. Always come back after moving to Chicago."</p>
+        <div class="review-author">— Jimmy M.</div>
+        <div class="review-source">via Yelp</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The shop itself has good vibes and a crew of barbers who make the place feel like home the moment you walk in. I always leave looking clean. Highly recommended."</p>
+        <div class="review-author">— Verified Client</div>
+        <div class="review-source">via Booksy</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & CONTACT -->
+<section class="hours-section" id="hours">
+  <div class="container">
+    <div class="hours-inner">
+      <div>
+        <p class="section-label">When We're Open</p>
+        <h2 class="section-title">Hours</h2>
+        <div class="hours-table">
+          <div class="hours-row"><span class="day">Monday</span><span class="closed">Closed</span></div>
+          <div class="hours-row"><span class="day">Tuesday</span><span class="time">9:00 AM – 6:00 PM</span></div>
+          <div class="hours-row"><span class="day">Wednesday</span><span class="time">9:00 AM – 6:00 PM</span></div>
+          <div class="hours-row"><span class="day">Thursday</span><span class="time">9:00 AM – 6:00 PM</span></div>
+          <div class="hours-row today"><span class="day">Friday ← Today</span><span class="time">8:00 AM – 8:00 PM</span></div>
+          <div class="hours-row"><span class="day">Saturday</span><span class="time">8:00 AM – 6:00 PM</span></div>
+          <div class="hours-row"><span class="day">Sunday</span><span class="closed">Closed</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="section-label">Find Us</p>
+        <h2 class="section-title">Visit the Shop</h2>
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <div>
+              <div class="contact-label">Address</div>
+              <div class="contact-value">
+                <a href="https://maps.google.com/?q=2318+N+California+Ave+Chicago+IL+60647" target="_blank">
+                  2318 N California Ave<br>Chicago, IL 60647<br>Logan Square
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-value"><a href="tel:7732271314">(773) 227-1314</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">✉</span>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value"><a href="mailto:chicagosbestbarbershop@gmail.com">chicagosbestbarbershop@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">✔</span>
+            <div>
+              <div class="contact-label">Walk-ins</div>
+              <div class="contact-value">Always Welcome</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="book">
+  <div class="container" style="position:relative; z-index:1;">
+    <p class="section-label">Get in the Chair</p>
+    <h2 class="section-title">Book an Appointment</h2>
+    <p>Fill out the form and we'll confirm your slot. Walk-ins always welcome too — just come on in.</p>
+
+    <div class="booking-form">
+      <form id="bookingForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" name="first_name" placeholder="Marcus" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" name="last_name" placeholder="Johnson" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" placeholder="(312) 555-0000">
+        </div>
+        <div class="form-group">
+          <label>Service</label>
+          <select name="service" required>
+            <option value="" disabled selected>Select a service</option>
+            <option>Classic Haircut — $15+</option>
+            <option>Fade — $20+</option>
+            <option>Blowout — $25+</option>
+            <option>Hair Design — $25+</option>
+            <option>Hot Steam Shave — $25</option>
+            <option>Shave + Haircut — $25</option>
+            <option>Hair Braiding — Call for pricing</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date & Time</label>
+          <input type="text" name="datetime" placeholder="e.g. Friday at 2pm">
+        </div>
+        <div class="form-group">
+          <label>Barber Preference (optional)</label>
+          <input type="text" name="barber" placeholder="e.g. Omar, or no preference">
+        </div>
+        <div class="form-group">
+          <label>Message (optional)</label>
+          <textarea name="message" placeholder="Any special requests..."></textarea>
+        </div>
+        <button type="submit" class="form-btn">Send Booking Request →</button>
+      </form>
+      <div class="form-success" id="successMsg">
+        <div style="font-size:2rem; margin-bottom:1rem;">✔</div>
+        <strong>Booking request sent!</strong><br>
+        We'll reach out to confirm your appointment soon.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">Chicago's Best Barbershop</div>
+      <div class="footer-phone"><a href="tel:7732271314">(773) 227-1314</a></div>
+      <div class="footer-copy">2318 N California Ave, Chicago, IL 60647 · Logan Square</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Dynamic "today" highlight
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const today = days[new Date().getDay()];
+  document.querySelectorAll('.hours-row').forEach(row => {
+    const dayEl = row.querySelector('.day');
+    if (dayEl && dayEl.textContent.trim().startsWith(today)) {
+      row.classList.add('today');
+      dayEl.textContent = today + ' ← Today';
+    } else {
+      row.classList.remove('today');
+      if (dayEl) dayEl.textContent = dayEl.textContent.replace(' ← Today', '');
+    }
+  });
+
+  // Form submission
+  const form = document.getElementById('bookingForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('.form-btn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      } else {
+        btn.textContent = 'Error — Try again';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Error — Try again';
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
